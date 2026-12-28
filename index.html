@@ -124,7 +124,18 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,6.2vw,88px);lin
 .hero-rule{display:flex;align-items:center;gap:10px;margin:24px 0 20px}
 .hero-rule .line{width:66px;height:1px;background:var(--terracotta)}
 .hero-rule .dia{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.hero-vision{font-family:var(--serif);font-size:clamp(22px,2.35vw,30px);font-weight:600;color:var(--terracotta);margin:0 0 16px;line-height:1.45;letter-spacing:-.015em}
+@keyframes goldShimmer{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero-vision{font-family:var(--serif);font-size:clamp(22px,2.35vw,30px);font-weight:600;color:var(--terracotta);margin:0 0 16px;line-height:1.45;letter-spacing:-.015em;
+  background:linear-gradient(110deg,#9B482E 0%,#B85C3E 32%,#D7A85B 50%,#B85C3E 68%,#9B482E 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:goldShimmer 6.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero-vision{animation:none;background:none;-webkit-text-fill-color:var(--terracotta)}}
 .hero-desc{font-size:17px;color:var(--muted);max-width:520px;margin:0 0 32px;line-height:1.85}
 .hero-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 27px;border-radius:999px;font-size:15.5px;font-weight:700;text-decoration:none;transition:transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;border:0;cursor:pointer;line-height:1.2}
