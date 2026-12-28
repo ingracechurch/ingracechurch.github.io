@@ -71,7 +71,7 @@ body::before{
   background-size:46px 46px, 46px 46px;
   background-position:0 0, 23px 23px;
 }
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font-family:inherit}
 .container{width:min(100% - 48px, var(--max));margin-inline:auto;position:relative;z-index:1}
@@ -234,7 +234,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
 .pastor-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:66px;align-items:start}
 .pastor-photo{position:relative;max-width:430px;margin:0}
 .pastor-frame{position:relative}
-.pastor-frame img{border-radius:24px;border:1px solid rgba(197,154,85,.5);box-shadow:0 28px 56px rgba(23,38,61,.18);position:relative;z-index:1}
+.pastor-frame img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid rgba(197,154,85,.5);box-shadow:0 28px 56px rgba(23,38,61,.18);position:relative;z-index:1}
 .pastor-frame::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:24px;z-index:0}
 .pastor-caption{display:flex;align-items:center;gap:12px;margin-top:38px}
 .pastor-caption .name{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--navy)}
@@ -333,7 +333,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
 .book-panel{display:grid;grid-template-columns:250px 1fr;gap:56px;align-items:center;background:var(--ivory);border:1px solid rgba(197,154,85,.38);border-radius:26px;padding:46px 52px;box-shadow:0 24px 54px rgba(23,38,61,.08);margin-bottom:82px;position:relative;overflow:hidden}
 .book-panel::before{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;border:1px dashed rgba(197,154,85,.4);pointer-events:none}
 .book-cover{position:relative;padding-left:14px}
-.book-cover img{position:relative;z-index:1;border-radius:4px 10px 10px 4px;box-shadow:0 24px 46px rgba(23,38,61,.3);transform:rotate(-1.6deg)}
+.book-cover img{width:100%;height:auto;aspect-ratio:435/585;object-fit:cover;position:relative;z-index:1;border-radius:4px 10px 10px 4px;box-shadow:0 24px 46px rgba(23,38,61,.3);transform:rotate(-1.6deg)}
 .book-cover::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:20px;background:linear-gradient(90deg,rgba(23,38,61,.16),rgba(255,255,255,0));border-radius:4px 0 0 4px}
 .book-label{display:inline-block;font-size:11.5px;letter-spacing:.18em;color:var(--terracotta);font-weight:700;margin-bottom:10px}
 .book-copy h3{font-family:var(--serif);font-size:clamp(26px,2.7vw,36px);line-height:1.35;color:var(--navy);font-weight:700;margin:0 0 10px;letter-spacing:-.025em}
@@ -731,8 +731,8 @@ body.lb-open{overflow:hidden}
               <p>은혜안에교회가 교회로서의 첫걸음을 내디뎠습니다.</p>
             </li>
             <li>
-              <span class="year">2023</span><span class="tl-title">《세상의 모든 것은 결맞음으로 존재한다》 출간</span>
-              <p>역사·철학·과학·성경이 그리스도를 중심으로 결맞아 있음을 풀어낸 책을 기독교문서선교회(CLC)에서 펴냈습니다.</p>
+              <span class="year">2025</span><span class="tl-title">‘성경과 문화’ 나눔 시작</span>
+              <p>성경과 오늘의 문화가 정직하게 만나는 온라인(Zoom) 나눔을 열어, 믿음의 유무와 관계없이 이웃과 함께 대화하는 자리를 이어 가고 있습니다.</p>
             </li>
             <li>
               <span class="year">오늘</span><span class="tl-title">InGrace TV로 말씀을 나눕니다</span>
@@ -770,8 +770,8 @@ body.lb-open{overflow:hidden}
         </figure>
         <div class="pastor-copy reveal d1">
           <span class="pastor-role">담임목사 · 저자</span>
-          <p>은혜안에교회 담임목사이자 《세상의 모든 것은 결맞음으로 존재한다》의 저자입니다. 어려서부터 존재론의 물음에 몰입해 연구해 왔으며, 서강대학교 철학과를 졸업하고 총신대학교 신학대학원(M.Div.)과 미국 Freed-Hardeman University(M.Min.)를 거쳐 Fuller Theological Seminary D.Min. 과정에 있습니다.</p>
-          <p>대학 및 다양한 교육 단체에서 말씀과 존재론을 주제로 강의해 오고 있으며, 2023년 기독교문서선교회(CLC)에서 펴낸 《세상의 모든 것은 결맞음으로 존재한다》로 교보문고·예스24·갓피플 베스트셀러에 올랐습니다.</p>
+          <p>AI 시대를 지나며 ‘인격’은 그 어느 때보다 소중한 가치가 되었습니다. 그 인격의 근본 모델은 예수 그리스도의 성육신 안에서 찾을 수 있습니다.</p>
+          <p>또한 하나님 말씀과의 만남에서도 인격을 발견하게 됩니다. 말씀 그 자체에 살아 있는 인격성이 깊이 공명하고 있기 때문입니다.</p>
 
           <div class="pullquote">
             <blockquote>“모든 것의 중심은 예수 그리스도와 그 분의 말씀입니다. 말씀은 모든 것의 결맞음입니다.”</blockquote>
