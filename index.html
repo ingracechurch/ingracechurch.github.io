@@ -568,6 +568,25 @@ body.lb-open{overflow:hidden}
   .js .reveal{opacity:1!important;transform:none!important}
 }
 .arch-crest{display:none!important}
+@keyframes watercolorFlow{
+  0%{background-position:0% 50%;transform:translateY(0)}
+  25%{transform:translateY(-2px)}
+  50%{background-position:100% 50%;transform:translateY(0)}
+  75%{transform:translateY(1.5px)}
+  100%{background-position:0% 50%;transform:translateY(0)}
+}
+.watercolor-title{
+  display:inline-block;
+  background:linear-gradient(105deg,#1D4E89 0%,#00A6A6 22%,#F4A261 44%,#E76F51 64%,#9B5DE5 82%,#1D4E89 100%);
+  background-size:280% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:watercolorFlow 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion:reduce){.watercolor-title{animation:none;background:none;-webkit-text-fill-color:var(--navy)}}
+.arch-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transform:scale(1);transition:opacity 1.3s ease-in-out,transform 6s ease-out}
+.arch-slide.active{opacity:1;transform:scale(1.055)}
+.arch-caption{transition:opacity .45s ease}
 </style>
 </head>
 <body>
@@ -663,10 +682,15 @@ body.lb-open{overflow:hidden}
 
         <figure class="arch-wrap">
           <span class="arch-crest" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30"><use href="#i-cross"/></svg></span>
-          <div class="arch-photo">
-            <video src="assets/site/hero_loop.mp4" poster="assets/site/img_1.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="은혜안에교회 예배당 강단의 나무 십자가와 강대상"></video>
+          <div class="arch-photo" id="archSlides">
+            <img class="arch-slide active" src="assets/site/img_1.jpg" alt="은혜안에교회 예배당 강단의 나무 십자가와 강대상" width="900" height="1125" data-cap="<strong>은혜안에교회</strong> 예배당 · 세종">
+            <img class="arch-slide" src="assets/gallery/04_interior_done.jpg" loading="lazy" alt="예배당 완공 — 말씀의 자리" data-cap="<strong>예배당 완공</strong> 말씀의 자리">
+            <img class="arch-slide" src="assets/gallery/05_founding_worship.jpg" loading="lazy" alt="2019 설립예배 — 감격 속에 세워진 교회" data-cap="<strong>2019 설립예배</strong> 감격의 시작">
+            <img class="arch-slide" src="assets/gallery/06_vbs_2019_banner.jpg" loading="lazy" alt="2019 여름성경학교 — 다음 세대를 위한 잔치" data-cap="<strong>여름성경학교</strong> 다음 세대와 함께">
+            <img class="arch-slide" src="assets/gallery/10_elders_visit_2023.jpg" loading="lazy" alt="2023 시민의교회 6인 장로님 주일예배 동참" data-cap="<strong>특별 방문</strong> 시민의교회 장로님">
+            <img class="arch-slide" src="assets/gallery/11_waterplay_2024.jpg" loading="lazy" alt="2024 여름 물놀이 시간" data-cap="<strong>여름 공동체</strong> 기쁨의 나눔">
           </div>
-          <figcaption class="arch-caption"><strong>은혜안에교회</strong> 예배당 · 세종</figcaption>
+          <figcaption class="arch-caption" id="archCaption"><strong>은혜안에교회</strong> 예배당 · 세종</figcaption>
         </figure>
       </div>
     </div>
@@ -698,7 +722,7 @@ body.lb-open{overflow:hidden}
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow"><span class="num">01</span><span class="rule"></span>교회 소개</p>
-        <h2>여러분이 살아온 수채화,<br>말씀의 도화지 위에 성화가 됩니다</h2>
+        <h2 class="watercolor-title">여러분이 살아온 수채화,<br>말씀의 도화지 위에 성화가 됩니다</h2>
         <p class="section-lead"><strong>은혜안에교회</strong>는 대한예수교장로회(합동) 소속 교회입니다. 하나님의 말씀을 신앙의 기초와 터전으로 삼아, 2018년 12월 2일 세종에서 첫 예배를 드렸고 2019년 6월 15일 설립예배로 교회를 세웠습니다.</p>
         <p class="section-lead">한국 장로교 선교의 두 기둥인 <strong>성경 중심의 선교</strong>와 <strong>균형 잡힌 섬김(문화와의 만남)</strong>을 설립 바탕에 둡니다. 말씀의 모든 의미를 교회 전반의 동력으로 삼고, 믿는 이든 믿지 않는 이든 함께 나눌 수 있는 교육 콘텐츠로 이웃과 마음으로 대화하는 교회를 향해 갑니다.</p>
       </div>
@@ -1396,6 +1420,25 @@ body.lb-open{overflow:hidden}
   window.addEventListener('scroll',function(){
     if(window.scrollY < 420){setActive('');}
   },{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var slides = document.querySelectorAll('#archSlides .arch-slide');
+  var cap = document.getElementById('archCaption');
+  if (!slides.length) return;
+  var idx = 0;
+  setInterval(function(){
+    var prev = slides[idx];
+    idx = (idx + 1) % slides.length;
+    var next = slides[idx];
+    prev.classList.remove('active');
+    next.classList.add('active');
+    if (cap && next.dataset.cap) {
+      cap.style.opacity = '0';
+      setTimeout(function(){ cap.innerHTML = next.dataset.cap; cap.style.opacity = '1'; }, 350);
+    }
+  }, 4500);
 })();
 </script>
 </body>
