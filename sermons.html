@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주일설교 | 은혜안에교회 InGrace Church</title>
+<meta name="description" content="은혜안에교회 주일설교(바이블 브릿지) 영상을 홈페이지 안에서 바로 시청하실 수 있습니다.">
+<meta name="theme-color" content="#17263D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF7F0;
+  --ivory:#FFFDF8;
+  --navy:#17263D;
+  --navy-deep:#0F1B2D;
+  --terracotta:#B85C3E;
+  --terracotta-d:#9B482E;
+  --gold:#C59A55;
+  --gold-l:#E3C58C;
+  --ink:#222831;
+  --muted:#5E6673;
+  --line:#E6DEC9;
+  --serif:'Noto Serif KR','Cormorant Garamond',Georgia,serif;
+  --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font-family:inherit}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.container{width:min(1140px,100% - 44px);margin:0 auto}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(230,222,201,.8);height:74px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:100%;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-mark{width:34px;height:44px;flex:none;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text .en{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--terracotta);letter-spacing:.01em}
+.brand-text .ko{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.16em;margin-top:1px}
+.nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--navy);padding:6px 2px;position:relative;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--terracotta)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--terracotta);border-radius:2px}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--terracotta);border:1px solid rgba(184,92,62,.4);background:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--navy);cursor:pointer}
+
+/* Page Intro */
+.page-hero{padding:64px 0 36px;background:radial-gradient(ellipse 52% 60% at 88% 10%, rgba(227,197,140,.28), transparent 65%)}
+.back-home{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--terracotta);text-decoration:none;margin-bottom:22px}
+.back-home:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--terracotta);margin:0 0 14px}
+.eyebrow .rule{width:34px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(34px,4vw,52px);line-height:1.25;color:var(--navy);margin:0 0 14px;letter-spacing:-.025em}
+.lead{font-size:16.5px;color:var(--muted);max-width:720px;margin:0;line-height:1.85}
+
+/* Main Player */
+.player-section{padding:12px 0 64px}
+.player-card{background:var(--ivory);border:1px solid rgba(197,154,85,.42);border-radius:26px;padding:24px;box-shadow:0 24px 56px rgba(23,38,61,.09)}
+.player-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0F1B2D;border-radius:16px;overflow:hidden}
+.player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:22px 6px 6px}
+.player-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--terracotta);background:rgba(184,92,62,.09);border:1px solid rgba(184,92,62,.25);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.player-title{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--navy);margin:0 0 6px;line-height:1.35}
+.player-sub{font-size:14.5px;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;white-space:nowrap}
+.btn-outline{border:1px solid var(--line);background:#fff;color:var(--navy)}
+.btn-outline:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.btn-primary{background:var(--terracotta);color:#fff;border:1px solid var(--terracotta)}
+.btn-primary:hover{background:var(--terracotta-d)}
+
+/* Sermon Lists */
+.list-section{padding:0 0 88px}
+.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.group-head:first-child{margin-top:0}
+.group-head h2{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);color:var(--navy);margin:0}
+.group-head span{font-size:13.5px;color:var(--muted)}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.video-grid.two{grid-template-columns:repeat(2,1fr)}
+.video-card{background:var(--ivory);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.video-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(23,38,61,.11);border-color:rgba(197,154,85,.7)}
+.video-card.playing{border-color:var(--terracotta);box-shadow:0 16px 36px rgba(184,92,62,.16)}
+.thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0F1B2D;overflow:hidden}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.video-card:hover .thumb-wrap img{transform:scale(1.04)}
+.play-pill{position:absolute;right:12px;bottom:12px;background:rgba(15,27,45,.82);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.video-card.playing .play-pill{background:var(--terracotta)}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.card-meta .cat{color:var(--terracotta);font-weight:700}
+.card-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy);line-height:1.4;margin:0}
+.card-desc{font-size:13.5px;color:var(--muted);line-height:1.65;margin:0}
+
+/* Footer */
+.site-footer{background:var(--navy-deep);color:#C7CFDA;padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.35fr .85fr .9fr;gap:48px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.11)}
+.footer-brand .brand{margin-bottom:14px}
+.footer-brand .brand-mark{width:40px;height:52px}
+.footer-brand .brand-text .en{color:var(--gold-l);font-size:21px}
+.footer-brand .brand-text .ko{color:#fff;letter-spacing:.18em;font-size:13px}
+.footer-tag{font-family:var(--serif);font-size:16px;color:#E8E1D2;margin:0 0 12px}
+.footer-info{font-size:13.5px;line-height:1.9;color:#A9B4C3;margin:0}
+.footer-info a{color:#D9E0E8;text-decoration:none}
+.site-footer h4{font-size:12.5px;letter-spacing:.16em;color:var(--gold-l);margin:0 0 14px;font-weight:700}
+.footer-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.footer-links a{text-decoration:none;color:#C7CFDA}
+.footer-links a:hover{color:var(--gold-l)}
+.footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:12.5px;color:#8D99A8}
+
+@media (max-width:920px){
+  .video-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav-cta{display:none}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--ivory);padding:18px 24px 24px;border-bottom:1px solid var(--line);gap:14px;align-items:flex-start;box-shadow:0 16px 32px rgba(23,38,61,.08)}
+  .nav-links.open{display:flex}
+  .page-hero{padding:40px 0 24px}
+  .player-card{padding:14px;border-radius:20px}
+  .video-grid,.video-grid.two{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-hapdong" viewBox="20 20 203 285">
+      <path d="M 30 33 C 30 31 32 30 34 30.5 L 131 48 L 131 60 L 110 65 L 110 113 L 65 113 L 65 129 L 110 129 L 110 237 L 34 252 C 32 252.5 30 251 30 249 Z" fill="#3CAFFF"/>
+      <path d="M 130 60 L 209 42 C 211.5 41.5 213 43 213 45.5 L 213 291 C 213 293.5 211 295 209 294.5 L 110 270 L 110 237 L 130 233 L 130 129 L 176 129 L 176 113 L 130 113 Z" fill="#91D700"/>
+      <path d="M 110 65 L 130 60 L 130 113 L 176 113 L 176 129 L 130 129 L 130 233 L 110 237 L 110 129 L 65 129 L 65 113 L 110 113 Z" fill="#FFFFFF"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html#top" aria-label="은혜안에교회 홈으로">
+      <svg class="brand-mark" viewBox="20 20 203 285" role="img" aria-label="대한예수교장로회(합동) 교단 마크"><use href="#i-hapdong"/></svg>
+      <span class="brand-text"><span class="en">InGrace</span><span class="ko">은혜안에교회</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#intro">교회 소개</a></li>
+      <li><a href="sermons.html" class="active">주일설교</a></li>
+      <li><a href="index.html#pastor">담임목사</a></li>
+      <li><a href="index.html#worship">예배 · 오시는 길</a></li>
+      <li><a href="index.html#tv">InGrace TV</a></li>
+      <li><a href="index.html#book">저서 · 글</a></li>
+      <li><a href="index.html#gallery">사진 기록</a></li>
+    </ul>
+    <a class="nav-cta" href="index.html#top">← 홈으로</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-home" href="index.html#top">← 은혜안에교회 홈으로 돌아가기</a>
+      <p class="eyebrow"><span class="rule"></span>BIBLE BRIDGE · 주일설교</p>
+      <h1>주일설교</h1>
+      <p class="lead">다른 창으로 이동하지 않고 홈페이지 안에서 바로 주일설교를 들으실 수 있습니다. 아래 목록에서 원하시는 설교를 누르시면 위 화면에서 재생됩니다.</p>
+    </div>
+  </section>
+
+  <section class="player-section">
+    <div class="container">
+      <div class="player-card">
+        <div class="player-wrap">
+          <iframe id="sermonFrame" src="https://www.youtube.com/embed/24_KpshuEz8?rel=0" title="속히 일어날 일들을 그 종들에게 보이시려고 | 요한계시록 1:1-8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="player-meta">
+          <div>
+            <span class="player-badge" id="playerBadge">2026.12.27 주일설교</span>
+            <h2 class="player-title" id="playerTitle">속히 일어날 일들을 그 종들에게 보이시려고</h2>
+            <p class="player-sub" id="playerSub">요한계시록 1:1-8 · 은혜안에교회 최중훈 목사 · 27:02</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-outline" id="playerYtLink" href="https://youtu.be/24_KpshuEz8" target="_blank" rel="noopener noreferrer">유튜브에서 보기 ↗</a>
+            <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=PLu0sbi0Ed2V7wO1aLyFSFLUCUA1-w7eyL" target="_blank" rel="noopener noreferrer">전체 재생목록 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-section">
+    <div class="container">
+      <div class="group-head">
+        <h2>바이블 브릿지 (최신 주일설교)</h2>
+        <span>카드를 누르면 위 화면에서 바로 재생됩니다</span>
+      </div>
+      <div class="video-grid">
+        <button type="button" class="video-card playing" data-id="24_KpshuEz8" data-badge="2026.12.27 주일설교" data-title="속히 일어날 일들을 그 종들에게 보이시려고" data-sub="요한계시록 1:1-8 · 은혜안에교회 최중훈 목사 · 27:02">
+          <div class="thumb-wrap">
+            <img src="https://i.ytimg.com/vi/24_KpshuEz8/hqdefault.jpg" alt="속히 일어날 일들을 그 종들에게 보이시려고" loading="lazy">
+            <span class="play-pill">재생 중 · 27:02</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat">주일설교</span><span>2026.12.27</span></div>
+            <h3 class="card-title">속히 일어날 일들을 그 종들에게 보이시려고</h3>
+            <p class="card-desc">요한계시록 1:1-8 · 최중훈 목사</p>
+          </div>
+        </button>
+
+        <button type="button" class="video-card" data-id="l2G7hCZekxg" data-badge="2026.12.20 성탄주일 설교" data-title="예수 그리스도의 인격적 말씀이 믿음을 형성시키고 건강하게 만든다" data-sub="요한복음 10:40-42 · 은혜안에교회 최중훈 목사 · 54:00">
+          <div class="thumb-wrap">
+            <img src="https://i.ytimg.com/vi/l2G7hCZekxg/hqdefault.jpg" alt="예수 그리스도의 인격적 말씀이 믿음을 형성시키고 건강하게 만든다" loading="lazy">
+            <span class="play-pill">54:00</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat">성탄주일</span><span>2026.12.20</span></div>
+            <h3 class="card-title">예수 그리스도의 인격적 말씀이 믿음을 형성시키고 건강하게 만든다</h3>
+            <p class="card-desc">요한복음 10:40-42 · 최중훈 목사</p>
+          </div>
+        </button>
+
+        <button type="button" class="video-card" data-id="2sBEomc7uQg" data-badge="2026.12.06 주일설교" data-title="삼위일체 인식론" data-sub="은혜안에교회 최중훈 목사 · 25:48">
+          <div class="thumb-wrap">
+            <img src="https://i.ytimg.com/vi/2sBEomc7uQg/hqdefault.jpg" alt="삼위일체 인식론" loading="lazy">
+            <span class="play-pill">25:48</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat">주일설교</span><span>2026.12.06</span></div>
+            <h3 class="card-title">삼위일체 인식론</h3>
+            <p class="card-desc">은혜안에교회 주일설교 핵심 요약 · 최중훈 목사</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html#top" aria-label="은혜안에교회 홈으로">
+          <svg class="brand-mark" viewBox="20 20 203 285" role="img" aria-label="대한예수교장로회(합동) 교단 마크"><use href="#i-hapdong"/></svg>
+          <span class="brand-text"><span class="en">InGrace</span><span class="ko">은혜안에교회</span></span>
+        </a>
+        <p class="footer-tag">말씀이 인생의 주 교재가 되는 교회</p>
+        <p class="footer-info">
+          대한예수교장로회(합동)<br>
+          세종특별자치시 보듬3로 143, 대영프라자 401호<br>
+          <a href="tel:01053907668">010-5390-7668</a><br>
+          <a href="mailto:koon610@hanmail.net">koon610@hanmail.net</a>
+        </p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#intro">교회 소개</a></li>
+          <li><a href="index.html#pastor">담임목사</a></li>
+          <li><a href="index.html#worship">예배 · 오시는 길</a></li>
+          <li><a href="index.html#gallery">사진 기록</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>연결</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.youtube.com/@koon610" target="_blank" rel="noopener noreferrer">InGrace TV · @koon610 ↗</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLu0sbi0Ed2V7wO1aLyFSFLUCUA1-w7eyL" target="_blank" rel="noopener noreferrer">바이블 브릿지 ↗</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLbTc2itgorDk" target="_blank" rel="noopener noreferrer">결맞음 18부작 ↗</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLTWUCY5ug7YQ" target="_blank" rel="noopener noreferrer">차기 출간작 시리즈 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 은혜안에교회 InGrace Church. 대한예수교장로회(합동).</span>
+      <span><a href="index.html#top" style="color:#E3C58C;text-decoration:none">← 은혜안에교회 홈으로</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var frame = document.getElementById('sermonFrame');
+  var badge = document.getElementById('playerBadge');
+  var title = document.getElementById('playerTitle');
+  var sub = document.getElementById('playerSub');
+  var ytLink = document.getElementById('playerYtLink');
+  var cards = document.querySelectorAll('.video-card');
+  var toggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+
+  if (toggle) {
+    toggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  cards.forEach(function(card){
+    var pill = card.querySelector('.play-pill');
+    var originalDuration = pill ? pill.textContent.replace('재생 중 · ', '') : '';
+    card.dataset.dur = originalDuration;
+    card.addEventListener('click', function(){
+      var id = card.dataset.id;
+      frame.src = 'https://www.youtube.com/embed/' + id + '?rel=0&autoplay=1';
+      frame.title = card.dataset.title;
+      badge.textContent = card.dataset.badge;
+      title.textContent = card.dataset.title;
+      sub.textContent = card.dataset.sub;
+      ytLink.href = 'https://youtu.be/' + id;
+      cards.forEach(function(c){
+        c.classList.remove('playing');
+        var p = c.querySelector('.play-pill');
+        if (p) p.textContent = c.dataset.dur;
+      });
+      card.classList.add('playing');
+      if (pill) pill.textContent = '재생 중 · ' + card.dataset.dur;
+      document.querySelector('.player-section').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
