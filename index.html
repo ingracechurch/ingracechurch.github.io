@@ -88,7 +88,8 @@ button{font-family:inherit}
 .site-header.scrolled{height:68px;box-shadow:0 10px 30px rgba(23,38,61,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:100%;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.brand-mark{width:42px;height:42px;flex:none}
+.brand-mark{width:34px;height:44px;flex:none;display:block}
+.hero-denomination-mark{width:22px;height:29px;flex:none;display:inline-block;vertical-align:middle}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-text .en{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--terracotta);letter-spacing:.01em}
 .brand-text .ko{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.16em;margin-top:1px}
@@ -366,7 +367,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
 .footer-brand .brand{margin-bottom:18px}
 .footer-brand .brand-text .en{color:var(--gold-l);font-size:22px}
 .footer-brand .brand-text .ko{color:#fff;letter-spacing:.18em;font-size:13px}
-.footer-brand .brand-mark{color:var(--gold-l)}
+.footer-brand .brand-mark{width:40px;height:52px}
 .footer-tag{font-family:var(--serif);font-size:17px;color:#E8E1D2;margin:0 0 16px;line-height:1.6}
 .footer-info{font-size:13.5px;line-height:1.9;color:#A9B4C3;margin:0}
 .footer-info a{color:#D9E0E8;text-decoration:none}
@@ -502,6 +503,11 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
 <!-- SVG symbols -->
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
+    <symbol id="i-hapdong" viewBox="20 20 203 285">
+      <path d="M 30 33 C 30 31 32 30 34 30.5 L 131 48 L 131 60 L 110 65 L 110 113 L 65 113 L 65 129 L 110 129 L 110 237 L 34 252 C 32 252.5 30 251 30 249 Z" fill="#3CAFFF"/>
+      <path d="M 130 60 L 209 42 C 211.5 41.5 213 43 213 45.5 L 213 291 C 213 293.5 211 295 209 294.5 L 110 270 L 110 237 L 130 233 L 130 129 L 176 129 L 176 113 L 130 113 Z" fill="#91D700"/>
+      <path d="M 110 65 L 130 60 L 130 113 L 176 113 L 176 129 L 130 129 L 130 233 L 110 237 L 110 129 L 65 129 L 65 113 L 110 113 Z" fill="#FFFFFF"/>
+    </symbol>
     <symbol id="i-cross" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <path d="M24 12.5v23M17.2 19.6h13.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
@@ -533,7 +539,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
 <header class="site-header" id="siteHeader">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="은혜안에교회 홈으로">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cross"/></svg>
+      <svg class="brand-mark" viewBox="20 20 203 285" role="img" aria-label="대한예수교장로회(합동) 교단 마크"><use href="#i-hapdong"/></svg>
       <span class="brand-text"><span class="en">InGrace</span><span class="ko">은혜안에교회</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -558,7 +564,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">대한예수교장로회(합동) · 세종</p>
+        <p class="hero-eyebrow"><svg class="hero-denomination-mark" viewBox="20 20 203 285" aria-hidden="true"><use href="#i-hapdong"/></svg>대한예수교장로회(합동) · 세종</p>
         <p class="hero-script">In Grace</p>
         <h1>은혜안에교회</h1>
         <div class="hero-rule" aria-hidden="true"><span class="line"></span><span class="dia"></span></div>
@@ -985,7 +991,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.32;co
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="은혜안에교회 맨 위로">
-          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cross"/></svg>
+          <svg class="brand-mark" viewBox="20 20 203 285" role="img" aria-label="대한예수교장로회(합동) 교단 마크"><use href="#i-hapdong"/></svg>
           <span class="brand-text"><span class="en">InGrace</span><span class="ko">은혜안에교회</span></span>
         </a>
         <p class="footer-tag">말씀이 인생의 주 교재가 되는 교회</p>
