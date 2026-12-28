@@ -1025,37 +1025,37 @@ body.lb-open{overflow:hidden}
         </div>
       </div>
       <div class="writings reveal">
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="0">
           <div class="meta"><span class="cat">첫 예배</span><span>2018.12.02</span></div>
           <h4>세종에서 드린 첫 말씀</h4>
           <p>하나님께 소망을 두고 소중한 분들과 첫 예배를 드리며 은혜안에교회의 씨앗을 심었습니다.</p>
           <span class="more">사진 보기 →</span>
         </a>
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="2">
           <div class="meta"><span class="cat">예배당 공사</span><span>2019.05~06</span></div>
           <h4>손수 빚어 간 말씀의 자리</h4>
           <p>한 달 남짓 함께 힘을 모아 목재 골조부터 강단까지 따뜻한 예배당 공간을 직접 세웠습니다.</p>
           <span class="more">사진 보기 →</span>
         </a>
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="4">
           <div class="meta"><span class="cat">설립예배</span><span>2019.06.15</span></div>
           <h4>감격 속에 세워진 교회</h4>
           <p>많은 분들의 기도와 축하 속에서 은혜안에교회 설립예배를 드리며 새로운 여정을 시작했습니다.</p>
           <span class="more">사진 보기 →</span>
         </a>
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="5">
           <div class="meta"><span class="cat">여름성경학교</span><span>2019.07</span></div>
           <h4>다음 세대를 위한 잔치</h4>
           <p>아이들이 찬양과 율동, 분반 모임 속에서 말씀을 즐겁게 배우고 믿음의 추억을 쌓았습니다.</p>
           <span class="more">사진 보기 →</span>
         </a>
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="9">
           <div class="meta"><span class="cat">특별 방문</span><span>2023.06.18</span></div>
           <h4>시민의교회 6인 장로님 동참</h4>
           <p>산본 시민의교회 원로·은퇴 장로님 여섯 분이 주일 오전 예배에 함께해 주시며 큰 위로와 격려를 나누었습니다.</p>
           <span class="more">사진 보기 →</span>
         </a>
-        <a class="writing" href="#gallery">
+        <a class="writing" href="#gallery" data-lb="10">
           <div class="meta"><span class="cat">여름 행사</span><span>2024.08</span></div>
           <h4>시원한 여름 물놀이 시간</h4>
           <p>예배당 안에서 아이들과 어른들이 함께 웃고 어울리며 여름의 기쁨을 나누었습니다.</p>
@@ -1384,6 +1384,12 @@ body.lb-open{overflow:hidden}
   if(lb){
     gBtns.forEach(function(btn,idx){
       btn.addEventListener('click',function(){lbOpen(idx);});
+    });
+    document.querySelectorAll('.writing[data-lb]').forEach(function(card){
+      card.addEventListener('click',function(e){
+        e.preventDefault();
+        lbOpen(parseInt(card.getAttribute('data-lb'),10));
+      });
     });
     lbClose.addEventListener('click',lbCloseFn);
     lbPrev.addEventListener('click',function(){lbShow(lbIndex-1);});
