@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>온라인 예배실 | 은혜안에교회 (InGrace Church)</title>
+<meta name="description" content="은혜안에교회 온라인 화상 예배실. 앱 설치나 회원가입 없이 바로 입장해 함께 예배하고 얼굴 보며 인사하는 공간입니다.">
+<meta name="theme-color" content="#FAF5EC">
+<style>
+  :root{
+    --bg:#FAF5EC; --card:#FFFFFF; --navy:#1A2744; --navy-deep:#111B33;
+    --terracotta:#B85C3E; --gold:#D7A85B; --muted:#6B655D; --line:#E8DFD0;
+    --soft:#F3ECE0; --green:#2E7D5B;
+    --serif:"Noto Serif KR","AppleMyungjo","Batang",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--sans); background:var(--bg); color:var(--navy);
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  header{
+    background:rgba(255,255,255,.96); border-bottom:1px solid var(--line);
+    padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    position:sticky; top:0; z-index:20;
+  }
+  .brand-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+  .back-link{
+    text-decoration:none; color:var(--navy); font-size:13px; font-weight:700;
+    background:var(--soft); border:1px solid var(--line); border-radius:999px;
+    padding:7px 13px; white-space:nowrap; transition:background .15s;
+  }
+  .back-link:hover{background:#EAE0CF}
+  .brand{min-width:0}
+  .brand strong{font-size:15.5px;display:block;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+  .brand span{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap}
+  .header-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .live-pill{
+    display:inline-flex;align-items:center;gap:6px;background:#FDF2EE;color:var(--terracotta);
+    border:1px solid #F0CFC3;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--terracotta);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.25)}}
+
+  main{
+    width:min(100% - 28px, 1340px); margin:16px auto 24px; flex:1;
+    display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:start; min-width:0;
+  }
+  .stage-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .room-shell{
+    position:relative; width:100%; height:min(72vh, 660px); min-height:430px;
+    border-radius:20px; overflow:hidden; background:#141E35;
+    box-shadow:0 16px 40px rgba(26,39,68,.16); border:1px solid rgba(26,39,68,.12);
+  }
+  #daily-container{position:absolute;inset:0;width:100%;height:100%}
+  .room-welcome{
+    position:absolute; inset:0; z-index:2;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:28px; color:#fff;
+    background:linear-gradient(160deg,rgba(20,30,53,.88),rgba(26,39,68,.84));
+  }
+  .room-welcome img.bg{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.26; z-index:-1;
+  }
+  .welcome-eyebrow{
+    font-size:12.5px; color:#F2D49B; font-weight:700; letter-spacing:.02em;
+    background:rgba(255,255,255,.1); border:1px solid rgba(242,212,155,.35);
+    padding:6px 14px; border-radius:999px; margin-bottom:14px;
+  }
+  .room-welcome h1{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}
+  .room-welcome p{font-size:14.5px;line-height:1.65;color:#EAE3D6;max-width:460px;margin-bottom:20px}
+  .name-row{display:flex;gap:8px;width:min(100%, 400px);margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+  .name-row input{
+    flex:1; min-width:190px; height:48px; border-radius:999px; border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.14); color:#fff; padding:0 18px; font-size:15px; outline:none;
+  }
+  .name-row input::placeholder{color:rgba(255,255,255,.72)}
+  .join-btn{
+    height:48px; border:0; border-radius:999px; padding:0 26px;
+    background:var(--gold); color:#1A2744; font-size:15px; font-weight:800; cursor:pointer;
+    transition:transform .15s, background .15s; white-space:nowrap;
+  }
+  .join-btn:hover{background:#E3B970;transform:translateY(-1px)}
+  .join-note{font-size:12.5px;color:#CFC7B8}
+  .status-line{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    font-size:12.5px; color:var(--muted); padding:0 4px;
+  }
+  .amen-bar{display:flex;align-items:center;gap:8px}
+  .amen-btn{
+    border:1px solid #E8C77F; background:#FDF6E7; color:#7A5314;
+    border-radius:999px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer;
+    transition:transform .12s;
+  }
+  .amen-btn:active{transform:scale(.95)}
+
+  .side{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    overflow:hidden; box-shadow:0 10px 28px rgba(26,39,68,.06); min-width:0;
+  }
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:#FCF9F4}
+  .tab{min-height:46px;padding:10px 4px;font-size:13px;font-weight:700;color:var(--muted);border:0;background:none;cursor:pointer}
+  .tab.active{color:var(--navy);border-bottom:2.5px solid var(--terracotta);background:#fff}
+  .panel-body{padding:16px}
+  .pane{display:none}.pane.active{display:block}
+  .order-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:6px;background:#F8F4EC}
+  .order-item strong{color:var(--navy)}
+  .order-item span{color:var(--muted);font-size:12px}
+  .verse-box{margin-top:12px;background:#FAF6EE;border:1px solid var(--line);border-radius:13px;padding:13px}
+  .verse-box h4{font-size:12px;color:var(--terracotta);margin-bottom:5px}
+  .verse-box p{font-size:13px;line-height:1.68;color:#3E3A35}
+  .info-card{background:#FAF6EE;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}
+  .info-card h4{font-size:13px;color:var(--navy);margin-bottom:4px}
+  .info-card p{font-size:12.6px;color:#4B463F;line-height:1.65}
+  .sermon-link{
+    display:block; text-align:center; margin-top:12px; text-decoration:none;
+    background:var(--navy); color:#fff; border-radius:999px; padding:11px 16px;
+    font-size:13px; font-weight:700;
+  }
+  .sermon-link:hover{background:#253760}
+  footer{
+    text-align:center; font-size:12px; color:var(--muted);
+    padding:12px 16px calc(16px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:#F6F0E4;
+  }
+
+  @media (max-width:960px){
+    main{grid-template-columns:1fr;width:min(100% - 16px, 640px);margin-top:12px;gap:12px}
+    header{padding:10px 12px}
+    .brand span{display:none}
+    .room-shell{height:min(68vh, 540px);min-height:400px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <a class="back-link" href="index.html">← 홈페이지</a>
+      <div class="brand">
+        <strong>은혜안에교회 온라인 예배실</strong>
+        <span>InGrace Church · 설치·가입 없이 입장</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="live-pill"><span class="dot"></span>실시간 화상 예배</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-col">
+      <div class="room-shell">
+        <div id="daily-container"></div>
+        <div class="room-welcome" id="welcome">
+          <img class="bg" src="assets/site/img_1.jpg" alt="은혜안에교회 본당 강단">
+          <span class="welcome-eyebrow">세종 은혜안에교회 · 실시간 온라인 예배실</span>
+          <h1>어디에 계시든,<br>함께 얼굴 보며 예배해요</h1>
+          <p>앱 설치나 회원가입 없이 이름만 적고 바로 들어오세요.<br>처음 입장할 때 카메라와 마이크는 <strong>기본 꺼짐</strong> 상태로 시작합니다.</p>
+          <div class="name-row">
+            <input id="guestName" type="text" placeholder="이름 또는 닉네임 (예: 홍길동)" maxlength="30">
+            <button class="join-btn" id="joinBtn" type="button">예배실 입장하기</button>
+          </div>
+          <div class="join-note">입장 후 화면 안에서 카메라·마이크·채팅·전체화면을 자유롭게 조절할 수 있어요.</div>
+        </div>
+      </div>
+
+      <div class="status-line">
+        <span id="roomStatus">주일 오전 11시 · 수요 저녁 8시 (대한예수교장로회 합동 · 최중훈 목사)</span>
+        <div class="amen-bar">
+          <button class="amen-btn" id="amenBtn" type="button">🙏 아멘 <span id="amenCount">0</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="tabs">
+        <button class="tab active" data-pane="order">예배 순서</button>
+        <button class="tab" data-pane="chat">아멘 · 기도</button>
+        <button class="tab" data-pane="guide">접속 안내</button>
+      </div>
+      <div class="panel-body">
+        <div class="pane active" id="pane-order">
+          <div class="order-item"><strong>1. 예배로의 부름 · 찬송</strong><span>11:00</span></div>
+          <div class="order-item"><strong>2. 대표기도 · 성경봉독</strong><span>11:12</span></div>
+          <div class="order-item"><strong>3. 말씀 선포</strong><span>최중훈 목사</span></div>
+          <div class="order-item"><strong>4. 봉헌 · 축도</strong><span>마침</span></div>
+          <div class="order-item"><strong>5. 온라인 얼굴 인사</strong><span>예배 직후</span></div>
+          <div class="verse-box">
+            <h4>은혜안에교회</h4>
+            <p>하나님께서 부르십니다! 주저 말고 은혜안으로 오세요. 말씀이 인생의 주 교재가 되는 공동체입니다.</p>
+          </div>
+          <a class="sermon-link" href="sermons.html">지난 주일설교 보기 →</a>
+        </div>
+
+        <div class="pane" id="pane-chat">
+          <div class="info-card">
+            <h4>실시간 기도제목 나눔</h4>
+            <p>예배실에 입장하신 뒤, 화상 화면 아래의 <strong>채팅</strong> 버튼을 누르시면 참석하신 모든 분과 실시간으로 ‘아멘’과 기도제목을 나눌 수 있어요.</p>
+          </div>
+          <div class="info-card">
+            <h4>조용한 예배 에티켓</h4>
+            <p>말씀 시간에는 마이크를 꺼 두시면 본당 음향이 더욱 선명하게 들립니다. 예배 후에는 편하게 마이크·카메라를 켜고 서로 인사해요!</p>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-guide">
+          <div class="info-card">
+            <h4>1. 설치·회원가입 없음</h4>
+            <p>스마트폰·노트북 브라우저에서 바로 열립니다. 별도 앱 설치가 필요 없어요.</p>
+          </div>
+          <div class="info-card">
+            <h4>2. 처음엔 카메라·마이크 OFF</h4>
+            <p>갑자기 얼굴이나 소리가 나가지 않도록 입장 시 기본 꺼짐으로 설정해 두었습니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>3. 예배 전·후 얼굴 보기</h4>
+            <p>화면의 <strong>바둑판(Grid)</strong> 보기와 <strong>발표자(Speaker)</strong> 보기를 전환하며 강단과 모든 얼굴을 편하게 보실 수 있어요.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    은혜안에교회 (InGrace Church) · 세종특별자치시 보듬3로 143 대영프라자 401호 · 대한예수교장로회(합동)
+  </footer>
+
+<script src="https://unpkg.com/@daily-co/daily-js"></script>
+<script>
+  // Daily.co 방 주소가 연결되면 아래 상수만 교체하면 즉시 실제 화상 예배실로 작동합니다.
+  const DAILY_ROOM_URL = "https://koon610.daily.co/worship";
+
+  const joinBtn = document.getElementById("joinBtn");
+  const guestInput = document.getElementById("guestName");
+  const welcome = document.getElementById("welcome");
+  const roomStatus = document.getElementById("roomStatus");
+  let callFrame = null;
+
+  joinBtn.addEventListener("click", async () => {
+    if (!DAILY_ROOM_URL || DAILY_ROOM_URL.includes("__DAILY_ROOM_URL__")) {
+      roomStatus.textContent = "화상 예배실 방 주소 연결 준비 중입니다.";
+      return;
+    }
+    const name = guestInput.value.trim() || "은혜안 성도";
+    joinBtn.disabled = true;
+    joinBtn.textContent = "입장 중…";
+    try {
+      callFrame = window.DailyIframe.createFrame(document.getElementById("daily-container"), {
+        iframeStyle: { width: "100%", height: "100%", border: "0" },
+        showLeaveButton: true,
+        showFullscreenButton: true,
+        lang: "ko"
+      });
+      callFrame.on("left-meeting", () => {
+        if (callFrame) { callFrame.destroy(); callFrame = null; }
+        welcome.style.display = "flex";
+        joinBtn.disabled = false;
+        joinBtn.textContent = "예배실 입장하기";
+        roomStatus.textContent = "예배실에서 나왔습니다. 언제든 다시 입장하실 수 있어요.";
+      });
+      await callFrame.join({
+        url: DAILY_ROOM_URL,
+        userName: name,
+        startVideoOff: true,
+        startAudioOff: true
+      });
+      welcome.style.display = "none";
+      roomStatus.textContent = name + "님, 온라인 예배실에 함께하고 계십니다.";
+    } catch (e) {
+      welcome.style.display = "flex";
+      joinBtn.disabled = false;
+      joinBtn.textContent = "예배실 입장하기";
+      roomStatus.textContent = "연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+    }
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("pane-" + btn.dataset.pane).classList.add("active");
+    });
+  });
+
+  // Local amen counter
+  let amenCount = 0;
+  document.getElementById("amenBtn").addEventListener("click", () => {
+    amenCount += 1;
+    document.getElementById("amenCount").textContent = amenCount;
+  });
+</script>
+</body>
+</html>
