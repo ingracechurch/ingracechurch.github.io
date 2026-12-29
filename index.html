@@ -121,6 +121,17 @@ button{font-family:inherit}
 .hero-eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
 .hero-script{font-family:var(--serif);font-style:italic;font-weight:500;font-size:30px;color:var(--gold);margin:22px 0 0;letter-spacing:.02em}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,6.2vw,88px);line-height:1.1;color:var(--navy);margin:2px 0 0;letter-spacing:-.035em}
+.hero-title-anim{white-space:nowrap}
+.hero-title-anim .hc{display:inline-block;letter-spacing:-.035em;will-change:transform,opacity;animation:hcRise .75s cubic-bezier(.22,1,.36,1) both,hcBreath 4.4s ease-in-out infinite;animation-delay:calc(var(--i) * 0.09s),calc(1.15s + var(--i) * 0.14s)}
+@keyframes hcRise{
+  0%{opacity:0;transform:translateY(22px) scale(.94)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes hcBreath{
+  0%,100%{transform:translateY(0) scale(1);opacity:1;text-shadow:0 0 0 rgba(215,168,91,0)}
+  50%{transform:translateY(-4px) scale(1.02);opacity:.9;text-shadow:0 6px 20px rgba(215,168,91,.24)}
+}
+@media (prefers-reduced-motion:reduce){.hero-title-anim .hc{animation:none!important;opacity:1!important;transform:none!important;text-shadow:none!important}}
 .hero-rule{display:flex;align-items:center;gap:10px;margin:24px 0 20px}
 .hero-rule .line{width:66px;height:1px;background:var(--terracotta)}
 .hero-rule .dia{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
@@ -681,7 +692,7 @@ body.lb-open{overflow:hidden}
       <div class="hero-copy">
         <p class="hero-eyebrow"><svg class="hero-denomination-mark" viewBox="20 20 203 285" aria-hidden="true"><use href="#i-hapdong"/></svg>대한예수교장로회(합동) · 세종</p>
         <p class="hero-script">In Grace</p>
-        <h1>은혜안에교회</h1>
+        <h1 class="hero-title-anim" aria-label="은혜안에교회"><span class="hc" style="--i:0">은</span><span class="hc" style="--i:1">혜</span><span class="hc" style="--i:2">안</span><span class="hc" style="--i:3">에</span><span class="hc" style="--i:4">교</span><span class="hc" style="--i:5">회</span></h1>
         <div class="hero-rule" aria-hidden="true"><span class="line"></span><span class="dia"></span></div>
         <p class="hero-vision">말씀이 인생의 주 교재가 되는 교회</p>
         <p class="hero-desc">하나님께서 부르십니다! 주저 말고 은혜안으로 오세요!</p>
