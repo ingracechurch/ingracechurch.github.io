@@ -262,11 +262,14 @@
     }
     joinBtn.textContent = "입장 중…";
     try {
+      if (callFrame) {
+        try { await callFrame.destroy(); } catch (_) {}
+        callFrame = null;
+      }
       callFrame = window.DailyIframe.createFrame(document.getElementById("daily-container"), {
         iframeStyle: { width: "100%", height: "100%", border: "0" },
         showLeaveButton: true,
-        showFullscreenButton: true,
-        lang: "ko"
+        showFullscreenButton: true
       });
       callFrame.on("left-meeting", () => {
         if (callFrame) { callFrame.destroy(); callFrame = null; }
@@ -284,10 +287,14 @@
       welcome.style.display = "none";
       roomStatus.textContent = name + "님, 온라인 예배실에 함께하고 계십니다.";
     } catch (e) {
+      if (callFrame) {
+        try { await callFrame.destroy(); } catch (_) {}
+        callFrame = null;
+      }
       welcome.style.display = "flex";
       joinBtn.disabled = false;
       joinBtn.textContent = "예배실 입장하기";
-      roomStatus.textContent = "연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+      roomStatus.textContent = "연결에 실패했습니다. (" + (e && e.message ? e.message : "잠시 후 다시 시도해 주세요.") + ")";
     }
   });
 
