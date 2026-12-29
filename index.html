@@ -587,6 +587,27 @@ body.lb-open{overflow:hidden}
 .arch-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transform:scale(1);transition:opacity 1.3s ease-in-out,transform 6s ease-out}
 .arch-slide.active{opacity:1;transform:scale(1.055)}
 .arch-caption{transition:opacity .45s ease}
+/* ===== Inquiry Form ===== */
+.inquiry-card{margin-top:clamp(2.2rem,4vw,3.2rem);background:var(--cream,#fbf7f0);border:1px solid rgba(25,38,60,.12);border-radius:20px;padding:clamp(1.6rem,3.5vw,2.6rem);box-shadow:0 14px 36px rgba(25,38,60,.05)}
+.inquiry-head{margin-bottom:1.3rem}
+.inquiry-head h3{font-family:var(--font-serif,serif);font-size:clamp(1.3rem,2.4vw,1.65rem);color:var(--navy,#1a2740);margin:0 0 .45rem}
+.inquiry-head p{margin:0;color:var(--muted,#5a6270);font-size:.95rem;line-height:1.6}
+.inquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.inquiry-field{display:flex;flex-direction:column;gap:.4rem}
+.inquiry-field.full{grid-column:1/-1}
+.inquiry-field label{font-size:.86rem;font-weight:600;color:var(--navy,#1a2740)}
+.inquiry-field input,.inquiry-field textarea{width:100%;font-family:inherit;font-size:.96rem;color:#1f2937;background:#fff;border:1px solid rgba(25,38,60,.18);border-radius:12px;padding:.8rem 1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.inquiry-field input:focus,.inquiry-field textarea:focus{border-color:var(--terracotta,#b85c38);box-shadow:0 0 0 3px rgba(184,92,56,.14)}
+.inquiry-field textarea{min-height:120px;resize:vertical;line-height:1.6}
+.inquiry-actions{margin-top:1.1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.inquiry-submit{appearance:none;border:0;cursor:pointer;background:var(--terracotta,#b85c38);color:#fff;font-family:inherit;font-size:.96rem;font-weight:600;padding:.85rem 1.8rem;border-radius:999px;transition:transform .15s,background .2s}
+.inquiry-submit:hover{background:#a24d2c;transform:translateY(-1px)}
+.inquiry-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.inquiry-note{font-size:.82rem;color:var(--muted,#5a6270)}
+.inquiry-status{margin-top:1rem;padding:.9rem 1.1rem;border-radius:12px;font-size:.93rem;line-height:1.55;display:none}
+.inquiry-status.ok{display:block;background:#edf7ed;color:#1e4620;border:1px solid #b7dfb9}
+.inquiry-status.err{display:block;background:#fdecea;color:#611a15;border:1px solid #f5c2c0}
+@media (max-width:680px){.inquiry-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -901,6 +922,37 @@ body.lb-open{overflow:hidden}
           </div>
           <p class="dir-online">예배에 함께하지 못하시는 분은 <a href="https://www.youtube.com/playlist?list=PLu0sbi0Ed2V7wO1aLyFSFLUCUA1-w7eyL" target="_blank" rel="noopener noreferrer">바이블 브릿지</a>에서 주일설교를 다시 보실 수 있습니다.</p>
         </div>
+      </div>
+      <div class="inquiry-card reveal" id="inquiry">
+        <div class="inquiry-head">
+          <h3>편하게 물어보세요</h3>
+          <p>예배 시간, 처음 방문 안내, 기도 제목 등 무엇이든 편하게 남겨 주세요. 별도 가입이나 카카오톡 연결 없이 여기서 바로 보내실 수 있습니다.</p>
+        </div>
+        <form id="churchInquiryForm" action="https://formsubmit.co/koon610@hanmail.net" method="POST">
+          <input type="hidden" name="_subject" value="[은혜안에교회 홈페이지] 새 문의가 도착했습니다">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="inquiry-grid">
+            <div class="inquiry-field">
+              <label for="inqName">이름 (또는 닉네임)</label>
+              <input id="inqName" name="이름" type="text" required placeholder="예) 김은혜">
+            </div>
+            <div class="inquiry-field">
+              <label for="inqContact">회신받을 연락처 또는 이메일</label>
+              <input id="inqContact" name="연락처_또는_이메일" type="text" required placeholder="예) 010-0000-0000 또는 이메일">
+            </div>
+            <div class="inquiry-field full">
+              <label for="inqMsg">문의 내용</label>
+              <textarea id="inqMsg" name="문의_내용" required placeholder="궁금하신 내용이나 나누고 싶은 말씀을 편하게 적어 주세요."></textarea>
+            </div>
+          </div>
+          <div class="inquiry-actions">
+            <button type="submit" class="inquiry-submit" id="inqBtn">문의 보내기</button>
+            <span class="inquiry-note">보내신 내용은 담임목사 이메일로만 전달됩니다.</span>
+          </div>
+          <div class="inquiry-status" id="inqStatus" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </section>
@@ -1391,6 +1443,41 @@ body.lb-open{overflow:hidden}
         lbOpen(parseInt(card.getAttribute('data-lb'),10));
       });
     });
+    // Church inquiry form (AJAX via FormSubmit)
+    var inqForm=document.getElementById('churchInquiryForm');
+    if(inqForm){
+      inqForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        var btn=document.getElementById('inqBtn');
+        var st=document.getElementById('inqStatus');
+        btn.disabled=true;
+        btn.textContent='보내는 중...';
+        st.className='inquiry-status';
+        st.textContent='';
+        var fd=new FormData(inqForm);
+        fetch('https://formsubmit.co/ajax/koon610@hanmail.net',{
+          method:'POST',
+          headers:{'Accept':'application/json'},
+          body:fd
+        }).then(function(res){
+          return res.json().catch(function(){return {};}).then(function(data){
+            if(res.ok){
+              st.className='inquiry-status ok';
+              st.textContent='소중한 문의 감사합니다! 확인 후 빠르게 회신드리겠습니다.';
+              inqForm.reset();
+            }else{
+              throw new Error(data.message||'send_failed');
+            }
+          });
+        }).catch(function(){
+          st.className='inquiry-status err';
+          st.textContent='일시적인 전송 오류가 있었습니다. 잠시 후 다시 시도하시거나 아래 이메일(koon610@hanmail.net)로 직접 연락해 주세요.';
+        }).finally(function(){
+          btn.disabled=false;
+          btn.textContent='문의 보내기';
+        });
+      });
+    }
     lbClose.addEventListener('click',lbCloseFn);
     lbPrev.addEventListener('click',function(){lbShow(lbIndex-1);});
     lbNext.addEventListener('click',function(){lbShow(lbIndex+1);});
