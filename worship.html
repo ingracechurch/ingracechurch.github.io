@@ -231,71 +231,86 @@
     은혜안에교회 (InGrace Church) · 세종특별자치시 보듬3로 143 대영프라자 401호 · 대한예수교장로회(합동)
   </footer>
 
-<script src="https://unpkg.com/@daily-co/daily-js"></script>
+<script crossorigin src="https://unpkg.com/@digitalsamba/embedded-sdk"></script>
 <script>
-  // Daily.co 방 주소가 연결되면 아래 상수만 교체하면 즉시 실제 화상 예배실로 작동합니다.
-  const DAILY_ROOM_URL = "https://koon610.daily.co/worship";
+  // Digital Samba Embedded 무료 공개 방 (월 10,000분 무료 · 카드 등록 없음)
+  const ROOM_URL = "https://worship.digitalsamba.com/worship";
 
   const joinBtn = document.getElementById("joinBtn");
   const guestInput = document.getElementById("guestName");
   const welcome = document.getElementById("welcome");
   const roomStatus = document.getElementById("roomStatus");
-  let callFrame = null;
+  const container = document.getElementById("daily-container");
+  let sambaFrame = null;
+
+  function mountFallbackIframe() {
+    container.innerHTML = "";
+    const iframe = document.createElement("iframe");
+    iframe.src = ROOM_URL;
+    iframe.allow = "camera; microphone; display-capture; autoplay; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.style.cssText = "width:100%;height:100%;border:0;";
+    container.appendChild(iframe);
+  }
 
   joinBtn.addEventListener("click", async () => {
-    if (!DAILY_ROOM_URL || DAILY_ROOM_URL.includes("__DAILY_ROOM_URL__")) {
-      roomStatus.textContent = "화상 예배실 방 주소 연결 준비 중입니다.";
-      return;
-    }
     const name = guestInput.value.trim() || "은혜안 성도";
     joinBtn.disabled = true;
-    joinBtn.textContent = "연결 준비 중…";
+    joinBtn.textContent = "연결 중…";
+
+    // SDK가 아직 로딩 중이면 최대 4초 대기, 그래도 없으면 기본 iframe으로 바로 연결
     let waited = 0;
-    while (!window.DailyIframe && waited < 10000) {
-      await new Promise(r => setTimeout(r, 250));
-      waited += 250;
+    while (!window.DigitalSambaEmbedded && waited < 4000) {
+      await new Promise(r => setTimeout(r, 200));
+      waited += 200;
     }
-    if (!window.DailyIframe) {
-      joinBtn.disabled = false;
-      joinBtn.textContent = "예배실 입장하기";
-      roomStatus.textContent = "화상 모듈을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.";
-      return;
-    }
-    joinBtn.textContent = "입장 중…";
+
     try {
-      if (callFrame) {
-        try { await callFrame.destroy(); } catch (_) {}
-        callFrame = null;
+      container.innerHTML = "";
+      if (window.DigitalSambaEmbedded && typeof window.DigitalSambaEmbedded.createControl === "function") {
+        sambaFrame = window.DigitalSambaEmbedded.createControl({
+          url: ROOM_URL,
+          root: container,
+          frameAttributes: {
+            allow: "camera; microphone; display-capture; autoplay; fullscreen",
+            allowfullscreen: "true",
+            style: "width:100%;height:100%;border:0;"
+          },
+          roomSettings: {
+            username: name,
+            videoEnabled: false,
+            audioEnabled: false,
+            layoutMode: "tiled"
+          }
+        });
+        if (typeof sambaFrame.on === "function") {
+          sambaFrame.on("roomLeft", () => {
+            container.innerHTML = "";
+            sambaFrame = null;
+            welcome.style.display = "flex";
+            joinBtn.disabled = false;
+            joinBtn.textContent = "예배실 입장하기";
+            roomStatus.textContent = "예배실에서 나왔습니다. 언제든 다시 입장하실 수 있어요.";
+          });
+        }
+        sambaFrame.load();
+      } else {
+        mountFallbackIframe();
       }
-      callFrame = window.DailyIframe.createFrame(document.getElementById("daily-container"), {
-        iframeStyle: { width: "100%", height: "100%", border: "0" },
-        showLeaveButton: true,
-        showFullscreenButton: true
-      });
-      callFrame.on("left-meeting", () => {
-        if (callFrame) { callFrame.destroy(); callFrame = null; }
+      welcome.style.display = "none";
+      roomStatus.textContent = name + "님, 온라인 예배실에 연결 중입니다. (카메라·마이크 기본 꺼짐)";
+    } catch (e) {
+      // SDK 오류 시에도 공개 방 iframe으로 안전하게 폴백
+      try {
+        mountFallbackIframe();
+        welcome.style.display = "none";
+        roomStatus.textContent = name + "님, 온라인 예배실에 연결 중입니다.";
+      } catch (e2) {
         welcome.style.display = "flex";
         joinBtn.disabled = false;
         joinBtn.textContent = "예배실 입장하기";
-        roomStatus.textContent = "예배실에서 나왔습니다. 언제든 다시 입장하실 수 있어요.";
-      });
-      await callFrame.join({
-        url: DAILY_ROOM_URL,
-        userName: name,
-        startVideoOff: true,
-        startAudioOff: true
-      });
-      welcome.style.display = "none";
-      roomStatus.textContent = name + "님, 온라인 예배실에 함께하고 계십니다.";
-    } catch (e) {
-      if (callFrame) {
-        try { await callFrame.destroy(); } catch (_) {}
-        callFrame = null;
+        roomStatus.textContent = "연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
       }
-      welcome.style.display = "flex";
-      joinBtn.disabled = false;
-      joinBtn.textContent = "예배실 입장하기";
-      roomStatus.textContent = "연결에 실패했습니다. (" + (e && e.message ? e.message : "잠시 후 다시 시도해 주세요.") + ")";
     }
   });
 
