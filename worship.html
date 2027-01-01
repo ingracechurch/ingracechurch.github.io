@@ -54,6 +54,7 @@
     box-shadow:0 16px 40px rgba(26,39,68,.16); border:1px solid rgba(26,39,68,.12);
   }
   #daily-container{position:absolute;inset:0;width:100%;height:100%}
+  #daily-container iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
   .room-welcome{
     position:absolute; inset:0; z-index:2;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -298,7 +299,9 @@
         mountFallbackIframe();
       }
       welcome.style.display = "none";
-      roomStatus.textContent = name + "님, 온라인 예배실에 연결 중입니다. (카메라·마이크 기본 꺼짐)";
+      joinBtn.disabled = false;
+      joinBtn.textContent = "예배실 입장하기";
+      roomStatus.textContent = name + "님, 온라인 예배실이 열렸습니다. 화면의 Join 버튼을 눌러 입장해 주세요. (카메라·마이크 기본 꺼짐)";
     } catch (e) {
       // SDK 오류 시에도 공개 방 iframe으로 안전하게 폴백
       try {
